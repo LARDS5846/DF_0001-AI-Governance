@@ -1,0 +1,77 @@
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum InformationType {
+  PUBLICA
+  INTERNA
+  PESSOAL
+  CONFIDENCIAL
+}
+
+enum UseCaseStatus {
+  RASCUNHO
+  EM_ANALISE
+  APROVADO
+  REJEITADO
+}
+
+enum ReviewDecision {
+  APROVADO
+  REJEITADO
+}
+
+model Area {
+  id          String    @id @default(uuid()) @db.Uuid
+  name        String
+  description String?
+  useCases    UseCase[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Tool {
+  id          String    @id @default(uuid()) @db.Uuid
+  name        String
+  vendor      String?
+  description String?
+  useCases    UseCase[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model UseCase {
+  id              String          @id @default(uuid()) @db.Uuid
+  title           String
+  description     String
+  informationType InformationType
+  status          UseCaseStatus   @default(RASCUNHO)
+
+  areaId          String          @db.Uuid
+  toolId          String          @db.Uuid
+
+  area            Area            @relation(fields: [areaId], references: [id], onDelete: Restrict)
+  tool            Tool            @relation(fields: [toolId], references: [id], onDelete: Restrict)
+
+  reviews         Review[]
+
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+}
+
+model Review {
+  id           String         @id @default(uuid()) @db.Uuid
+  decision     ReviewDecision
+  comment      String
+  reviewerName String
+  createdAt    DateTime       @default(now())
+
+  useCaseId    String         @db.Uuid
+  useCase      UseCase        @relation(fields: [useCaseId], references: [id], onDelete: Cascade)
+}

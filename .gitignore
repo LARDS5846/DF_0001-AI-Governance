@@ -1,0 +1,33 @@
+# Dependencies
+**/node_modules/
+
+# Environment variables and secrets
+**/.env
+**/.env.*
+!**/.env.example
+
+# Build artifacts
+**/dist/
+**/build/
+**/coverage/
+**/.svelte-kit/
+
+# Generated files
+**/generated/prisma/
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+**/.agents/
+**/.claude/
+**/.windsurf/
+**/.agents/
+**/.claude/
+**/.windsurf/
+**/*.tsbuildinfo

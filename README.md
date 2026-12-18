@@ -39,6 +39,14 @@ O backend executa as migrations pendentes do Prisma durante sua inicialização.
 - Git (opcional, para clonar o repositório).
 
 Não é necessário instalar Node.js ou PostgreSQL localmente para executar a aplicação via Docker Compose.
+### Configuração local
+
+Para execução do backend fora do Docker, copie o arquivo
+`backend/.env.example` para `backend/.env` e ajuste as variáveis
+de ambiente conforme necessário.
+
+Na execução via Docker Compose, as configurações são fornecidas
+automaticamente pelo próprio Compose.
 
 ## Como executar
 
